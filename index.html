@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Öğrenci Not Hesaplama</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+/* HEADER */
+header{
+    background:#111;
+    color:white;
+    padding:15px;
+    display:flex;
+    align-items:center;
+}
+
+header img{
+    width:40px;
+    margin-right:10px;
+}
+
+.menu-btn {
+    margin-left:auto;
+    cursor:pointer;
+    font-size:22px;
+}
+
+/* LAYOUT */
+.main{
+    display:flex;
+}
+
+.sidebar{
+    width:220px;
+    background:#2f2f2f;
+    color:white;
+    height:100vh;
+    transition:0.4s;
+}
+
+.sidebar.closed{
+    width:0;
+    overflow:hidden;
+}
+
+.sidebar a{
+    display:block;
+    padding:15px;
+    color:white;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.sidebar a:hover{
+    background:#444;
+}
+
+.sidebar a.active{
+    background:#007bff;
+}
+
+/* CONTENT */
+.content{
+    flex:1;
+    padding:50px;
+}
+
+/* SAYFA GEÇİŞ */
+.sayfa{
+    display:none;
+    animation:fade 0.4s ease-in-out;
+}
+
+@keyframes fade{
+    from{opacity:0; transform:translateY(10px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* FORM */
+input, select{
+    padding:8px;
+    margin:5px 0;
+}
+
+button{
+    margin-top:10px;
+    padding:8px 15px;
+    background:#007bff;
+    color:white;
+    border:none;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+/* TABLE */
+table{
+    width:100%;
+    margin-top:20px;
+    border-collapse:collapse;
+}
+
+th{
+    background:#007bff;
+    color:white;
+}
+
+th, td{
+    border:1px solid #ccc;
+    padding:10px;
+    text-align:center;
+}
+
+#hakkinda img{
+    display:block;
+    margin:auto;
+    border-radius:10px;
+}
+
+#vize, #final{
+    width:80px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+ <img src="https://cdn-icons-png.flaticon.com/512/1055/1055687.png">
+    <h2>Öğrenci Not Hesaplama</h2>
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+</header>
+
+<div class="main">
+
+<div class="sidebar" id="menu">
+    <a href="#" class="active" onclick="sayfaGoster('ana', this)">Ana Sayfa</a>
+    <a href="#" onclick="sayfaGoster('dersler', this)">Ortalama Hesapla</a>
+    <a href="#" onclick="sayfaGoster('hakkinda', this)">Hakkında</a>
+</div>
+
+<div class="content">
+
+<!-- ANA SAYFA -->
+<div id="ana" class="sayfa" style="display:block;">
+    <h2>Hoş Geldiniz</h2>
+    <h3 id="tarihSaat"></h3>
+    <p>Bu sistem öğrenci not ortalaması hesaplamak için geliştirilmiştir.</p>
+    <p>Sol menüden işlem yapmak istediğiniz bölümü seçebilirsiniz.</p>
+    <br>
+    <br>
+    <p>
+       Hesap Makinesi İçin:
+        <a href="https://www.desmos.com/scientific?lang=tr" target="_blank">
+            Buraya Tıkla
+        </a>
+    </p>
+</a>
+</div>
+
+<!-- DERSLER -->
+<div id="dersler" class="sayfa">
+
+<select id="dersSec" onchange="dersDegisti()"> 
+    <option>Nesne Tabanlı Programlama</option> 
+    <option>İnternet Programcılığı</option> 
+    <option>Bilgisayar Ağları</option> 
+    <option>İleri Veritabanı</option> 
+    <option>İleri Görsel Programlama</option> 
+    <option>Araştırma Yöntem Ve Teknikleri</option> 
+    <option>Girişimcilik</option> 
+    <option>Açık Kaynak İşletim Sistemleri</option> 
+    <option>Bilgisayar Kontrol</option> 
+    <option>İleri Web Programlama</option> 
+    <option>Sistem Analizi Ve Tasarımı</option> 
+    <option>Mikro Denetleyiciler</option> 
+    <option>İleri Nesne Tabanlı Programlama</option> 
+    <option>İçerik Yönetimi</option> </select>
+
+<br>
+
+<input type="text" id="adSoyad" placeholder="Ad Soyad">
+
+<br>
+
+<input type="number" id="vize" placeholder="Vize Notu"
+min="0" max="100" step="1"
+oninput="sinirla(this)">
+
+<input type="number" id="final" placeholder="Final Notu"
+min="0" max="100" step="1"
+oninput="sinirla(this)">
+
+<br>
+
+<button onclick="hesapla()">Hesapla</button>
+
+<p id="sonuc"></p>
+
+<table id="tablo">
+<tr>
+<th>Ders</th>
+<th>Ad Soyad</th>
+<th>Ortalama</th>
+<th>Harf</th>
+</tr>
+</table>
+
+</div>
+
+<!-- HAKKINDA -->
+<div id="hakkinda" class="sayfa">
+    <h2>Hakkında</h2>
+    <p>Bu proje HTML, CSS ve JavaScript kullanılarak geliştirilmiş bir öğrenci not hesaplama sistemidir.</p>
+    <p>Kullanıcıdan alınan vize ve final notlarına göre otomatik ortalama hesaplanır ve harf notu oluşturulur.</p>
+
+     <img src="https://cdn-icons-png.flaticon.com/512/1055/1055687.png"
+         alt="Hakkında Görseli"
+         width="150">
+
+</div>
+
+</div>
+</div>
+
+<script>
+
+/* Menü Aç/Kapat */
+function toggleMenu(){
+    document.getElementById("menu").classList.toggle("closed");
+}
+
+/* Sayfa Değiştir */
+function sayfaGoster(id, element){
+
+    let sayfalar = document.getElementsByClassName("sayfa");
+    for(let i=0; i<sayfalar.length; i++){
+        sayfalar[i].style.display="none";
+    }
+
+    document.getElementById(id).style.display="block";
+
+    let linkler = document.querySelectorAll(".sidebar a");
+    linkler.forEach(link => link.classList.remove("active"));
+
+    element.classList.add("active");
+}
+
+/* Saat */
+function tarihSaat(){
+    let simdi = new Date();
+    let saat = simdi.getHours().toString().padStart(2,"0");
+    let dakika = simdi.getMinutes().toString().padStart(2,"0");
+    document.getElementById("tarihSaat").innerText =
+    "Saat: " + saat + ":" + dakika;
+}
+
+tarihSaat();
+setInterval(tarihSaat,1000);
+
+/* 0-100 sınır */
+function sinirla(input){
+
+    input.value = input.value.replace(/[^0-9]/g, "");
+
+    if(input.value < 0){
+        input.value = 0;
+    }
+
+    if(input.value > 100){
+        input.value = 100;
+    }
+}
+
+/* Not Hesaplama */
+function hesapla(){
+
+    let ders = document.getElementById("dersSec").value;
+    let isim = document.getElementById("adSoyad").value;
+    let vize = parseFloat(document.getElementById("vize").value);
+    let final = parseFloat(document.getElementById("final").value);
+
+    if(isim === ""){
+        alert("Ad Soyad boş bırakılamaz!");
+        return;
+    }
+
+    if(isNaN(vize) || isNaN(final)){
+        alert("Not alanlarını doldurunuz!");
+        return;
+    }
+
+    let ortalama = (vize*0.4 + final*0.6).toFixed(2);
+    let harf;
+
+    if(ortalama >= 90) harf="AA";
+    else if(ortalama >= 80) harf="BA";
+    else if(ortalama >= 70) harf="BB";
+    else if(ortalama >= 60) harf="CB";
+    else if(ortalama >= 50) harf="CC";
+    else if(ortalama >= 40) harf="DC";
+    else harf="FF";
+
+    document.getElementById("sonuc").innerText =
+    "Ortalama: " + ortalama + " | Harf: " + harf;
+
+    document.getElementById("tablo").innerHTML +=
+    "<tr><td>"+ders+"</td><td>"+isim+"</td><td>"+ortalama+"</td><td>"+harf+"</td></tr>";
+}
+
+</script>
+
+</body>
+</html>
